@@ -5,6 +5,8 @@
     <queries>
         <package android:name="com.tencent.mp" />
         <package android:name="com.tencent.mm" />
+        <!-- AndroidManifest.xml 的 <queries> 里 -->
+        <package android:name="tv.danmaku.bili" />
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />

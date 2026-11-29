@@ -12,7 +12,7 @@
         android:elevation="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="6dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -54,7 +54,7 @@
         android:layout_margin="8dp"
         android:background="@color/white"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -134,7 +134,7 @@
         android:layout_margin="8dp"
         android:background="@color/white"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -206,7 +206,7 @@
         android:layout_margin="8dp"
         android:background="@color/white"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -278,7 +278,7 @@
         android:layout_margin="8dp"
         android:background="@color/white"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -290,7 +290,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="小红书"
+                android:text="哔哩哔哩"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -333,6 +333,78 @@
 
             <Button
                 android:id="@+id/btn_execute_task4"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/teal_500"
+                android:text="@string/btn_start_task"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="小红书"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/task_time5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="08:00"
+                android:textColor="@color/green_500"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_set_time5"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="设置时间"
+                android:textColor="@color/teal_500"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_generate_download5"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginLeft="6dp"
+                android:layout_weight="1"
+                android:text="图文下载"
+                android:textColor="@color/teal_500"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_execute_task5"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_marginLeft="8dp"

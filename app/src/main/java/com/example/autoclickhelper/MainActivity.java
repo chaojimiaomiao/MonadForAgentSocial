@@ -17,6 +17,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.autoclickhelper.bili.BiliPublisher;
+
 import java.util.Calendar;
 
 public class MainActivity extends AppCompatActivity {
@@ -30,10 +32,12 @@ public class MainActivity extends AppCompatActivity {
     private SharedPreferences prefs;
     private boolean isServiceRunning = false;
     //https://www.coze.cn/s/wV2QV_B7DIA/
-    public static String mySummary = "https://feishu.doubao.com/drive/file/HZEDbIzUyou6h0x4zQscYMpZnCc";//我的梦核日报
+    public static String mySummary = "https://aka.doubaocdn.com/s/MZ6jvrbTc8";
+    // "";//我的梦核日报
     //原来coze的链接是 https://www.coze.cn/s/jkXlqjjW2D8/
-    public static String myDailyPic = "https://aka.doubaocdn.com/s/hj6yamGrqd";
-    public String rundownPic = "https://www.coze.cn/s/03tED20qSjA/";//这个链接似乎每个月过期一回
+    public static String myDailyPic = "https://aka.doubaocdn.com/s/TqVDF4iCWP";
+    public String rundownPic = "https://www.coze.cn/s/xGp23YQrXk8/";// 9FpFr21m6RM，YU0mVZZLdr4
+            //"https://www.coze.cn/s/YU0mVZZLdr4/";//这个链接似乎每个月过期一回
         //"https://jv4596c5br.coze.site/";//短链不更新：https://www.coze.cn/s/B10zAJt228c/
 
 
@@ -66,10 +70,37 @@ public class MainActivity extends AppCompatActivity {
         aiDailyService = new AiDailyService();
         generateDownloadPic();
         downloadRundownPic();
+        downloadBiliPic();
+        findViewById(R.id.btn_execute_task4).setOnClickListener(v -> runBiliTask());
+    }
+
+    private void runBiliTask() {
+        if (!AutoClickerAccessibilityService.isRunning()) {
+            Toast.makeText(this, "请先开启无障碍权限", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new BiliPublisher(AutoClickerAccessibilityService.getInstance()).start();
+        Toast.makeText(this, "B站发布已开始", Toast.LENGTH_SHORT).show();
     }
 
     private void downloadRundownPic() {//5张贴图号
         findViewById(R.id.btn_download_rundownAI).setOnClickListener(v -> {
+            aiDailyService.downloadPicAndTxt(this, rundownPic, new
+                    AiDailyService.OnCompleteListener() {
+                        @Override
+                        public void onSuccess(String savedPath, Bitmap bitmap) {
+                            Toast.makeText(MainActivity.this, "日报已保存: " + savedPath, Toast.LENGTH_SHORT).show();
+                        }
+                        @Override
+                        public void onError(String error) {
+                            Toast.makeText(MainActivity.this, "失败: " + error, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+        });
+    }
+
+    private void downloadBiliPic() {//B站图文下载，与企业公众号一致：下载5图 + 存 rundown_title
+        findViewById(R.id.btn_generate_download4).setOnClickListener(v -> {
             aiDailyService.downloadPicAndTxt(this, rundownPic, new
                     AiDailyService.OnCompleteListener() {
                         @Override

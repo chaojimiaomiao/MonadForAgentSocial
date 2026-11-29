@@ -50,19 +50,21 @@ public class AiDailyService {
      * 完整流程：先生成日报，再下载图片。使用coze改版后：每日在8：25分固定链接下载一张图
      */
     public void downloadPicAndTxt(Context context, String url, OnCompleteListener listener) {
-        downloadLatestOnePic(context,listener);//梦核版本
         if (url.equals(MainActivity.mySummary)) {
-//            downloadTextAndCopy(context, url, new OnTextCompleteListener() {
-//                @Override
-//                public void onSuccess(String text) {
-//                    Toast.makeText(context, text, Toast.LENGTH_LONG).show();
-//                }
-//
-//                @Override
-//                public void onError(String error) {
-//                    Toast.makeText(context, "复制失败", Toast.LENGTH_LONG).show();
-//                }
-//            });
+            downloadLatestOnePic(context,listener);//梦核版本：只有贴图号需要这1张图
+            downloadTextAndCopy(context, url, new OnTextCompleteListener() {
+                @Override
+                public void onSuccess(String text) {
+                    Toast.makeText(context, text, Toast.LENGTH_LONG).show();
+                    copyToClipboard(context, text);
+                    //listener.onSuccess(page.images.size() +","+ page.summary, null);
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(context, "复制失败", Toast.LENGTH_LONG).show();
+                }
+            });
 
         } else {
             executor.execute(() -> {

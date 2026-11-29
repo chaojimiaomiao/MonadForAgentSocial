@@ -68,6 +68,7 @@ public class AutoClickerAccessibilityService extends AccessibilityService {
         return isRunning && instance != null;
     }
 
+    public static AutoClickerAccessibilityService getInstance() { return instance; }
     public static void executeAutoPostTask(int imgCount) {
         if (instance == null)
             return;
@@ -145,9 +146,9 @@ public class AutoClickerAccessibilityService extends AccessibilityService {
                     handler.postDelayed(() -> clickText("添加合集"), 2000);
                     break;
                 case "添加合集":
-                    handler.postDelayed(() -> clickText("玩偶rundown晚报"), 1500);
+                    handler.postDelayed(() -> clickText("猫姬评级AI晚报"), 1500);
                     break;
-                case "玩偶rundown晚报":
+                case "猫姬评级AI晚报":
                     handler.postDelayed(() -> S9fillTitle(), 1500);
                     break;
                 case "发表":
@@ -232,35 +233,37 @@ public class AutoClickerAccessibilityService extends AccessibilityService {
                 title = getSharedPreferences("AutoClickHelper", Context.MODE_PRIVATE
                 ).getString("rundown_title", "梦核Agents晚报: " + getCurrentDate()
                 );
-            }
-            // 步骤2: 查找当前聚焦的输入框
-            List<AccessibilityNodeInfo> allNodes = new java.util.ArrayList<>();
-            collectAllNodes(rootNode, allNodes);
+                // 步骤2: 查找当前聚焦的输入框
+                List<AccessibilityNodeInfo> allNodes = new java.util.ArrayList<>();
+                collectAllNodes(rootNode, allNodes);
 
-            for (AccessibilityNodeInfo node : allNodes) {
-                // 查找可编辑且已聚焦的节点
-                if (node.isEditable() && node.isFocused()) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                        Bundle arguments = new Bundle();
-                        arguments.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, title);
-                        node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, arguments);
-                    } else {
-                        node.setText(title);
+                for (AccessibilityNodeInfo node : allNodes) {
+                    // 查找可编辑且已聚焦的节点
+                    if (node.isEditable() && node.isFocused()) {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                            Bundle arguments = new Bundle();
+                            arguments.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, title);
+                            node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, arguments);
+                        } else {
+                            node.setText(title);
+                        }
+                        Toast.makeText(this, "标题填写成功", Toast.LENGTH_SHORT).show();
+                        //
+                        node.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS);
+                        node.recycle();
+                        break;
                     }
-                    Toast.makeText(this, "标题填写成功", Toast.LENGTH_SHORT).show();
-                    //
-                    node.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS);
-                    node.recycle();
-                    break;
                 }
-            }
 
-            rootNode.recycle();
-            // 找到编辑框后，清除焦点
-            //editText.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS);
-            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
-            Toast.makeText(this, "收起键盘", Toast.LENGTH_SHORT).show();
+                rootNode.recycle();
+                // 找到编辑框后，清除焦点
+                //editText.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS);
+                InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+                Toast.makeText(this, "收起键盘", Toast.LENGTH_SHORT).show();
+            } /*else if (imageCount == 1) {
+                title = "猫姬AI早报 | " +getCurrentDate();
+            }*/
 
             handler.postDelayed(() -> s10fillContent(), 3000);
 

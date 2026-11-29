@@ -7,4 +7,4 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/accessibility_description"
     android:notificationTimeout="100"
-    android:packageNames="com.tencent.mp,com.tencent.mm,android" />
+    android:packageNames="com.tencent.mp,com.tencent.mm,android,tv.danmaku.bili" />
