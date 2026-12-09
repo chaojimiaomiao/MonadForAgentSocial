@@ -2,6 +2,8 @@ package com.example.autoclickhelper.bili;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Path;
@@ -31,6 +33,8 @@ public class BiliPublisher {
     private static final float DECL_X = 0.50f, DECL_Y = 0.52f;       // 发布页"创作声明"那一行
     private static final float RADIO_X = 0.093f, RADIO_Y = 0.388f;   // 弹窗第一个单选框"内容无需标注"
     private static final float DONE_X = 0.870f, DONE_Y = 0.280f;     // 弹窗右上角"确定"
+    private static final float BRIEF_X = 0.50f, BRIEF_Y = 0.58f;    // 发布页"简介"那一行
+    private static final float CONFIRM_X = 0.870f, CONFIRM_Y = 0.280f; // 简介弹窗右上角"确认"
 
     private final AccessibilityService svc;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -104,7 +108,20 @@ public class BiliPublisher {
 
     private void step47() {                           // 弹窗右上角"确定"
         if (!clickExact("确定")) clickAt(DONE_X * w, DONE_Y * h);
-        handler.postDelayed(this::step5, 1500);
+        handler.postDelayed(this::step48, 1500);
+    }
+
+    private void step48() {                           // 点"简介"这一行，焦点自动进入详情框
+        if (!clickExact("简介")) clickAt(442, 1400);
+        handler.postDelayed(this::step49, 1500);
+    }
+
+    private void step49() {                           // 把剪贴板内容填进详情框，再点弹窗右上"确认"
+        fillClipboard();
+        handler.postDelayed(() -> {
+            if (!clickExact("确认")) clickAt(CONFIRM_X * w, CONFIRM_Y * h);
+            handler.postDelayed(this::step5, 1500);   // 之后才填 SP 标题、发布
+        }, 1500);
     }
 
     private void step5() {                            // 第5步：填标题，再点发布
@@ -158,6 +175,37 @@ public class BiliPublisher {
                     svc.getSystemService(Context.INPUT_METHOD_SERVICE);
             imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
         }, 1500);
+    }
+
+    /** 取剪贴板文本填进当前焦点的输入框（简介弹窗） */
+    private void fillClipboard() {
+        ClipboardManager cm = (ClipboardManager) svc.getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null) return;
+        ClipData clip = cm.getPrimaryClip();
+        if (clip.getItemCount() == 0) return;
+        CharSequence text = clip.getItemAt(0).coerceToText(svc);
+        if (text == null || text.length() == 0) return;
+
+        AccessibilityNodeInfo root = svc.getRootInActiveWindow();
+        if (root == null) return;
+        try {
+            List<AccessibilityNodeInfo> all = new ArrayList<>();
+            collectAllNodes(root, all);
+            AccessibilityNodeInfo target = null;
+            for (AccessibilityNodeInfo n : all) {
+                if (!n.isEditable()) continue;
+                if (n.isFocused()) { target = n; break; }   // 焦点所在的详情框
+                if (target == null) target = n;             // 弹窗里通常只有一个输入框
+            }
+            if (target != null) {
+                Bundle arguments = new Bundle();
+                arguments.putCharSequence(
+                        AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
+                target.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, arguments);
+            }
+        } finally {
+            root.recycle();
+        }
     }
 
     private void collectAllNodes(AccessibilityNodeInfo root, List<AccessibilityNodeInfo> result) {

@@ -18,6 +18,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.autoclickhelper.bili.BiliPublisher;
+import com.example.autoclickhelper.xhs.XhsPublisher;
 
 import java.util.Calendar;
 
@@ -72,6 +73,16 @@ public class MainActivity extends AppCompatActivity {
         downloadRundownPic();
         downloadBiliPic();
         findViewById(R.id.btn_execute_task4).setOnClickListener(v -> runBiliTask());
+        findViewById(R.id.btn_execute_task5).setOnClickListener(v -> runXhsTask());
+    }
+
+    private void runXhsTask() {
+        if (!AutoClickerAccessibilityService.isRunning()) {
+            Toast.makeText(this, "请先开启无障碍权限", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new XhsPublisher(AutoClickerAccessibilityService.getInstance()).start();
+        Toast.makeText(this, "小红书发布已开始", Toast.LENGTH_SHORT).show();
     }
 
     private void runBiliTask() {

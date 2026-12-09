@@ -88,7 +88,7 @@ public class AiDailyService {
                             .apply();
                     mainHandler.post(() -> {
                         String sdfStr = getCurrentDay();
-                        copyToClipboard(context, sdfStr + " 玩偶 Agents 晚报：\n" + page.summary);
+                        copyToClipboard(context, sdfStr + " 猫姬Agents 晚报：\n" + page.summary);
                         listener.onSuccess(page.images.size() +","+ page.summary,
                                 null
                         );
